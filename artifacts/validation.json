@@ -1,0 +1,175 @@
+{
+  "selection_metric": "mean outer-fold ROC-AUC",
+  "validation": "5-fold shuffled stratified CV; inner 15% holdout for early stopping",
+  "assumption": "Rows are independent; no temporal or group identifiers supplied.",
+  "selected_model": "candidate",
+  "final_iterations": 880,
+  "folds": [
+    {
+      "fold": 1,
+      "model": "baseline",
+      "iterations": 100,
+      "roc_auc": 0.9396798329714717,
+      "log_loss": 0.32019769487960253,
+      "mean_probability": 0.2940085347164893,
+      "positive_rate": 0.17463901953893204
+    },
+    {
+      "fold": 1,
+      "model": "candidate",
+      "iterations": 962,
+      "roc_auc": 0.9404702844008311,
+      "log_loss": 0.22887661587269933,
+      "mean_probability": 0.17441268155902265,
+      "positive_rate": 0.17463901953893204
+    },
+    {
+      "fold": 2,
+      "model": "baseline",
+      "iterations": 100,
+      "roc_auc": 0.9409551467989321,
+      "log_loss": 0.3188376948649738,
+      "mean_probability": 0.2939698303323348,
+      "positive_rate": 0.1746464971248682
+    },
+    {
+      "fold": 2,
+      "model": "candidate",
+      "iterations": 887,
+      "roc_auc": 0.9414132805993815,
+      "log_loss": 0.2272418618275562,
+      "mean_probability": 0.175529726768802,
+      "positive_rate": 0.1746464971248682
+    },
+    {
+      "fold": 3,
+      "model": "baseline",
+      "iterations": 100,
+      "roc_auc": 0.9421994989279165,
+      "log_loss": 0.31501730046183135,
+      "mean_probability": 0.29334752156501764,
+      "positive_rate": 0.1746464971248682
+    },
+    {
+      "fold": 3,
+      "model": "candidate",
+      "iterations": 638,
+      "roc_auc": 0.9427141292238663,
+      "log_loss": 0.22507403335464995,
+      "mean_probability": 0.17400176507111173,
+      "positive_rate": 0.1746464971248682
+    },
+    {
+      "fold": 4,
+      "model": "baseline",
+      "iterations": 100,
+      "roc_auc": 0.9415663212603507,
+      "log_loss": 0.31770848104638993,
+      "mean_probability": 0.29439803171397966,
+      "positive_rate": 0.1746464971248682
+    },
+    {
+      "fold": 4,
+      "model": "candidate",
+      "iterations": 880,
+      "roc_auc": 0.9422356984078651,
+      "log_loss": 0.22577139869994617,
+      "mean_probability": 0.17492996208268974,
+      "positive_rate": 0.1746464971248682
+    },
+    {
+      "fold": 5,
+      "model": "baseline",
+      "iterations": 100,
+      "roc_auc": 0.9409727475019163,
+      "log_loss": 0.3179076469083406,
+      "mean_probability": 0.2944486990646499,
+      "positive_rate": 0.1746464971248682
+    },
+    {
+      "fold": 5,
+      "model": "candidate",
+      "iterations": 632,
+      "roc_auc": 0.9415807064428301,
+      "log_loss": 0.22687011948000319,
+      "mean_probability": 0.17420656904576215,
+      "positive_rate": 0.1746464971248682
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "auc_mean": 0.9410747094921174,
+      "auc_std": 0.0009323633141708969,
+      "log_loss_mean": 0.31793376363222764,
+      "iterations_median": 100.0,
+      "oof_auc": 0.9410607035167153,
+      "oof_log_loss": 0.3179337636322277
+    },
+    "candidate": {
+      "auc_mean": 0.9416828198149549,
+      "auc_std": 0.0008547798686519649,
+      "log_loss_mean": 0.22676680584697095,
+      "iterations_median": 880.0,
+      "oof_auc": 0.9416705764766208,
+      "oof_log_loss": 0.22676680584697098
+    }
+  },
+  "candidate_auc_wins": 5,
+  "training_rows": 668665,
+  "features": [
+    "Age",
+    "Annual_Income_USD",
+    "Daily_Commute_km",
+    "Number_of_Cars_Owned",
+    "Charging_Stations_Near_Home",
+    "Charging_Stations_Near_Work",
+    "Environmental_Concern_Level",
+    "Gender",
+    "City_Type",
+    "Current_Car_Type",
+    "Home_Charging_Possible",
+    "Subsidy_Available",
+    "Range_Anxiety_Level"
+  ],
+  "target_mapping": {
+    "No": 0,
+    "Yes": 1
+  },
+  "parameters": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.03,
+    "max_depth": -1,
+    "min_child_samples": 20,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 880,
+    "n_jobs": 4,
+    "num_leaves": 31,
+    "objective": null,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 0.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "metric": "auc"
+  },
+  "versions": {
+    "python": "3.14.5",
+    "lightgbm": "4.7.0",
+    "sklearn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.5.3"
+  },
+  "data_sha256": {
+    "train.csv": "eae9eaa4e6378df405e755f853771d7e26d212bd93258349fc797b771021946a",
+    "test.csv": "539263f6caabc40afd5e2f0bc0ab16b10a2d1177c565fc71b866f0181d836b34",
+    "sample_submission.csv": "a9747a8b947e4e35505e3da4535a5a494978b012a7adb50973f13e598849dda5"
+  }
+}
