@@ -1,8 +1,10 @@
 # Predicting EV Purchases
 
-Predict whether someone will buy an electric vehicle using income, travel habits,
-charging access, and other personal details. The model returns a probability for
-`Will_Buy_EV = Yes`.
+My solution for Kaggle's [Predicting Electric Vehicle Purchases — Playground Series
+S6E9](https://www.kaggle.com/competitions/playground-series-s6e9).
+
+The task is to predict the probability of `Will_Buy_EV = Yes` for each test row.
+The competition scores submissions using **ROC AUC**.
 
 ## Result
 
@@ -12,9 +14,10 @@ charging access, and other personal details. The model returns a probability for
 | Standard deviation across folds | 0.000932 | 0.000855 |
 | Mean log loss | 0.317934 | **0.226767** |
 
-Higher AUC means better ranking of buyers. Lower log loss means better probability
-predictions. The current model improved AUC in all five folds, but the gain is small.
-There is no recorded leaderboard score yet.
+Higher AUC means better ranking of buyers. Log loss is an extra local check; it
+does not affect the Kaggle score. The current model improved AUC in all five folds,
+but the gain is small. These are local validation results. There is no recorded
+leaderboard score yet.
 
 The final model is one LightGBM classifier with **880 trees**, trained on all
 **668,665 labeled rows**. It uses a learning rate of 0.03, no class weights, and no
@@ -42,7 +45,9 @@ Input data, saved models, and submission files stay local and are excluded from 
 
 ## How to run
 
-Tested with Python 3.14.5. Put the three input CSVs in `data/`, then run:
+Tested with Python 3.14.5. Download the files from the competition's
+[Data page](https://www.kaggle.com/competitions/playground-series-s6e9/data),
+put the three CSVs in `data/`, then run:
 
 ```bash
 python3.14 -m venv .venv
@@ -70,13 +75,13 @@ ev-sales/
     └── oof_predictions.csv # Predictions for held-out training rows, local only
 ```
 
-This follows the flat layout of the smartphone-addiction project. The training
-code stays in one script while the project is small.
+The training code stays in one script while the project is small.
 
 ## Validation
 
-We use ROC AUC to choose the model, matching the original notebook. The competition
-rules have not been added to this repo, so its official metric still needs checking.
+We use ROC AUC to choose the model, matching the competition's
+[evaluation metric](https://www.kaggle.com/competitions/playground-series-s6e9/overview/citation).
+Log loss helps us inspect the probabilities, but model selection is based on AUC.
 
 1. Split the training data into five parts, keeping a similar share of buyers in each.
 2. Hold out one part for scoring. Use the other four for training.
@@ -121,6 +126,15 @@ on one split, so they were followed by the five-fold comparison.
 887, 638, 880, and 632. The final fit uses their median, 880, and all training rows.
 This is a small AUC improvement and uses 8.8 times as many trees as the baseline.
 Training and prediction take more work; timing has not been measured separately.
+
+## Kaggle submission
+
+Upload `data/submission.csv` on the competition page. It contains one probability
+per test ID, with the columns `id,Will_Buy_EV`. Keep probabilities as numbers between
+0 and 1; do not convert them to `Yes`/`No` labels.
+
+Generating the file does not submit it to Kaggle. Record the public leaderboard
+score here after submitting, keeping it separate from the local validation scores.
 
 ## Saved files
 
