@@ -8,6 +8,10 @@ The competition scores submissions using **ROC AUC**.
 
 ## Result
 
+Public leaderboard: **0.94128 ROC AUC**, rank **1,367 / 1,746**.
+Reported on **September 13, 2026**; the rank can change as more teams submit.
+[Kaggle submission history](https://www.kaggle.com/competitions/playground-series-s6e9/submissions).
+
 | Metric | Baseline | Current model |
 | --- | ---: | ---: |
 | Mean ROC AUC across 5 folds | 0.941075 | **0.941683** |
@@ -16,8 +20,10 @@ The competition scores submissions using **ROC AUC**.
 
 Higher AUC means better ranking of buyers. Log loss is an extra local check; it
 does not affect the Kaggle score. The current model improved AUC in all five folds,
-but the gain is small. These are local validation results. There is no recorded
-leaderboard score yet.
+but the gain is small. The table shows local validation results.
+
+The public score is **0.000403 below** the mean CV score. There is no recorded
+baseline leaderboard score, so we cannot yet compare the two models on Kaggle.
 
 The final model is one LightGBM classifier with **880 trees**, trained on all
 **668,665 labeled rows**. It uses a learning rate of 0.03, no class weights, and no
@@ -102,11 +108,11 @@ us choose the model, so they are not a separate final test score.
 
 ## Iterations
 
-| Step | Change | Validation AUC | Outcome |
-| --- | --- | ---: | --- |
-| 1 | Default LightGBM, balanced class weights, includes `id` | 0.940338 on the original 80/20 split | Baseline submission |
-| 2 | Remove `id` and class weights; lower learning rate; add early stopping | 0.941317 on the same 80/20 split | Check across five folds |
-| 3 | Compare both models on five folds, then train the winner on all rows | 0.941683 mean, vs. 0.941075 baseline | Current model |
+| Step | Change | Validation AUC | Public LB | Outcome |
+| --- | --- | ---: | ---: | --- |
+| 1 | Default LightGBM, balanced class weights, includes `id` | 0.940338 on the original 80/20 split | — | Baseline submission |
+| 2 | Remove `id` and class weights; lower learning rate; add early stopping | 0.941317 on the same 80/20 split | — | Check across five folds |
+| 3 | Compare both models on five folds, then train the winner on all rows | 0.941683 mean, vs. 0.941075 baseline | **0.94128** | Current model; rank 1,367 / 1,746 on September 13 |
 
 **Baseline.** The original notebook trained 100 trees on the first 80% of rows.
 It used balanced class weights and included the row ID as a feature. The first
@@ -133,8 +139,9 @@ Upload `data/submission.csv` on the competition page. It contains one probabilit
 per test ID, with the columns `id,Will_Buy_EV`. Keep probabilities as numbers between
 0 and 1; do not convert them to `Yes`/`No` labels.
 
-Generating the file does not submit it to Kaggle. Record the public leaderboard
-score here after submitting, keeping it separate from the local validation scores.
+Generating the file does not submit it to Kaggle. The current submission scored
+**0.94128** on the public leaderboard. Keep future leaderboard scores in the
+experiment table above, separate from local validation scores.
 
 ## Saved files
 
