@@ -34,6 +34,8 @@ def prepare_features(frame, reference=None):
     if reference is not None:
         features = features.loc[:, reference.columns]
     for col in CAT:
+        if col not in features.columns:
+            continue
         if reference is None:
             features[col] = features[col].astype("category")
         else:

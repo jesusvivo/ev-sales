@@ -1,0 +1,598 @@
+{
+  "reference": "public_0.94128",
+  "public_auc_reference": 0.94128,
+  "protocol": "Same five outer folds as the current model; settings and tree counts selected on an inner 15% holdout, followed by outer training refit.",
+  "score_scope": "Tuned scores evaluate the search procedure; its chosen settings can differ by fold. Outer scores also select the feature/search approach.",
+  "promotion_rule": {
+    "min_mean_auc_gain": 0.0002,
+    "min_fold_wins": 4,
+    "note": "Practical cutoff declared before the run, not a statistical significance test."
+  },
+  "selected": "tuned_full",
+  "trials": {
+    "full_default": {
+      "features": "full",
+      "params": {}
+    },
+    "full_small": {
+      "features": "full",
+      "params": {
+        "num_leaves": 15,
+        "min_child_samples": 300,
+        "reg_lambda": 5.0
+      }
+    },
+    "full_regularized": {
+      "features": "full",
+      "params": {
+        "min_child_samples": 300,
+        "reg_lambda": 5.0
+      }
+    },
+    "full_larger": {
+      "features": "full",
+      "params": {
+        "num_leaves": 63,
+        "min_child_samples": 300,
+        "reg_lambda": 5.0
+      }
+    },
+    "full_sampling": {
+      "features": "full",
+      "params": {
+        "min_child_samples": 100,
+        "reg_lambda": 1.0,
+        "colsample_bytree": 0.9,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      }
+    },
+    "full_finer_bins": {
+      "features": "full",
+      "params": {
+        "min_child_samples": 100,
+        "reg_lambda": 5.0,
+        "max_bin": 511
+      }
+    },
+    "four_default": {
+      "features": "four",
+      "params": {}
+    },
+    "four_small": {
+      "features": "four",
+      "params": {
+        "num_leaves": 15,
+        "min_child_samples": 300,
+        "reg_lambda": 5.0
+      }
+    }
+  },
+  "summary": {
+    "current": {
+      "auc_mean": 0.9416828198149549,
+      "auc_std": 0.0008547798686519649,
+      "log_loss_mean": 0.22676680584697095,
+      "auc_gain": 0.0,
+      "fold_wins": 0.0,
+      "oof_auc": 0.9416705764766208
+    },
+    "four_features": {
+      "auc_mean": 0.9406757410789502,
+      "auc_std": 0.0009180503928731449,
+      "log_loss_mean": 0.2285351915224482,
+      "auc_gain": -0.0010070787360045186,
+      "fold_wins": 0.0,
+      "oof_auc": 0.9406516228841186
+    },
+    "tuned_four": {
+      "auc_mean": 0.940770212714767,
+      "auc_std": 0.0009240704072921694,
+      "log_loss_mean": 0.22839551360047733,
+      "auc_gain": -0.0009126071001878122,
+      "fold_wins": 0.0,
+      "oof_auc": 0.9407525579066264
+    },
+    "tuned_full": {
+      "auc_mean": 0.9423646545224751,
+      "auc_std": 0.0007995653707092258,
+      "log_loss_mean": 0.22554352415149342,
+      "auc_gain": 0.0006818347075202791,
+      "fold_wins": 5.0,
+      "oof_auc": 0.942354353865245
+    }
+  },
+  "paired_auc_deltas": {
+    "current": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "four_features": [
+      -0.0011863186599984088,
+      -0.0009299070401885823,
+      -0.0010160348509776762,
+      -0.0009674440090932102,
+      -0.0009356891197647155
+    ],
+    "tuned_four": [
+      -0.0010891790818090552,
+      -0.0008748366694406595,
+      -0.0009127553347294537,
+      -0.0008582877649785381,
+      -0.0008279766499813546
+    ],
+    "tuned_full": [
+      0.0008421043742180556,
+      0.0005247846222683483,
+      0.0006398014962818444,
+      0.0006648351932841967,
+      0.0007376478515489504
+    ]
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "model": "current",
+      "trial": "full_default",
+      "iterations": 962,
+      "roc_auc": 0.9404702844008311,
+      "log_loss": 0.22887661587269936
+    },
+    {
+      "fold": 1,
+      "model": "four_features",
+      "trial": "four_default",
+      "iterations": 659,
+      "roc_auc": 0.9392839657408327,
+      "log_loss": 0.2309723655797667
+    },
+    {
+      "fold": 1,
+      "model": "tuned_full",
+      "trial": "full_finer_bins",
+      "iterations": 1236,
+      "roc_auc": 0.9413123887750492,
+      "log_loss": 0.2273498420125447
+    },
+    {
+      "fold": 1,
+      "model": "tuned_four",
+      "trial": "four_small",
+      "iterations": 1230,
+      "roc_auc": 0.9393811053190221,
+      "log_loss": 0.23080959253815347
+    },
+    {
+      "fold": 2,
+      "model": "current",
+      "trial": "full_default",
+      "iterations": 887,
+      "roc_auc": 0.9414132805993815,
+      "log_loss": 0.2272418618275562
+    },
+    {
+      "fold": 2,
+      "model": "four_features",
+      "trial": "four_default",
+      "iterations": 598,
+      "roc_auc": 0.9404833735591929,
+      "log_loss": 0.2288620166722479
+    },
+    {
+      "fold": 2,
+      "model": "tuned_full",
+      "trial": "full_finer_bins",
+      "iterations": 721,
+      "roc_auc": 0.9419380652216498,
+      "log_loss": 0.2263416198505526
+    },
+    {
+      "fold": 2,
+      "model": "tuned_four",
+      "trial": "four_small",
+      "iterations": 719,
+      "roc_auc": 0.9405384439299408,
+      "log_loss": 0.2288032636006551
+    },
+    {
+      "fold": 3,
+      "model": "current",
+      "trial": "full_default",
+      "iterations": 638,
+      "roc_auc": 0.9427141292238663,
+      "log_loss": 0.22507403335464995
+    },
+    {
+      "fold": 3,
+      "model": "four_features",
+      "trial": "four_default",
+      "iterations": 616,
+      "roc_auc": 0.9416980943728886,
+      "log_loss": 0.2267979993056526
+    },
+    {
+      "fold": 3,
+      "model": "tuned_full",
+      "trial": "full_finer_bins",
+      "iterations": 1298,
+      "roc_auc": 0.9433539307201482,
+      "log_loss": 0.22388659396505686
+    },
+    {
+      "fold": 3,
+      "model": "tuned_four",
+      "trial": "four_small",
+      "iterations": 1440,
+      "roc_auc": 0.9418013738891369,
+      "log_loss": 0.2266500496718713
+    },
+    {
+      "fold": 4,
+      "model": "current",
+      "trial": "full_default",
+      "iterations": 880,
+      "roc_auc": 0.9422356984078651,
+      "log_loss": 0.22577139869994617
+    },
+    {
+      "fold": 4,
+      "model": "four_features",
+      "trial": "four_default",
+      "iterations": 533,
+      "roc_auc": 0.9412682543987719,
+      "log_loss": 0.22749912625316843
+    },
+    {
+      "fold": 4,
+      "model": "tuned_full",
+      "trial": "full_finer_bins",
+      "iterations": 1252,
+      "roc_auc": 0.9429005336011493,
+      "log_loss": 0.22459324100225936
+    },
+    {
+      "fold": 4,
+      "model": "tuned_four",
+      "trial": "four_small",
+      "iterations": 1077,
+      "roc_auc": 0.9413774106428866,
+      "log_loss": 0.22731857742737951
+    },
+    {
+      "fold": 5,
+      "model": "current",
+      "trial": "full_default",
+      "iterations": 632,
+      "roc_auc": 0.9415807064428301,
+      "log_loss": 0.22687011948000316
+    },
+    {
+      "fold": 5,
+      "model": "four_features",
+      "trial": "four_default",
+      "iterations": 524,
+      "roc_auc": 0.9406450173230654,
+      "log_loss": 0.22854444980140526
+    },
+    {
+      "fold": 5,
+      "model": "tuned_full",
+      "trial": "full_finer_bins",
+      "iterations": 1265,
+      "roc_auc": 0.942318354294379,
+      "log_loss": 0.22554632392705357
+    },
+    {
+      "fold": 5,
+      "model": "tuned_four",
+      "trial": "four_small",
+      "iterations": 924,
+      "roc_auc": 0.9407527297928487,
+      "log_loss": 0.2283960847643273
+    }
+  ],
+  "search": [
+    {
+      "fold": 1,
+      "trial": "full_default",
+      "iterations": 962,
+      "inner_auc": 0.9429048992648312
+    },
+    {
+      "fold": 1,
+      "trial": "full_small",
+      "iterations": 1895,
+      "inner_auc": 0.9432081113962637
+    },
+    {
+      "fold": 1,
+      "trial": "full_regularized",
+      "iterations": 1025,
+      "inner_auc": 0.9430719900701479
+    },
+    {
+      "fold": 1,
+      "trial": "full_larger",
+      "iterations": 675,
+      "inner_auc": 0.943001097249968
+    },
+    {
+      "fold": 1,
+      "trial": "full_sampling",
+      "iterations": 893,
+      "inner_auc": 0.9431258285312153
+    },
+    {
+      "fold": 1,
+      "trial": "full_finer_bins",
+      "iterations": 1236,
+      "inner_auc": 0.9436294153749749
+    },
+    {
+      "fold": 1,
+      "trial": "four_default",
+      "iterations": 659,
+      "inner_auc": 0.9418873973893367
+    },
+    {
+      "fold": 1,
+      "trial": "four_small",
+      "iterations": 1230,
+      "inner_auc": 0.9419403135272173
+    },
+    {
+      "fold": 2,
+      "trial": "full_default",
+      "iterations": 887,
+      "inner_auc": 0.9401207169805527
+    },
+    {
+      "fold": 2,
+      "trial": "full_small",
+      "iterations": 1707,
+      "inner_auc": 0.9403121873922294
+    },
+    {
+      "fold": 2,
+      "trial": "full_regularized",
+      "iterations": 881,
+      "inner_auc": 0.9402106356201853
+    },
+    {
+      "fold": 2,
+      "trial": "full_larger",
+      "iterations": 561,
+      "inner_auc": 0.9400795042707211
+    },
+    {
+      "fold": 2,
+      "trial": "full_sampling",
+      "iterations": 736,
+      "inner_auc": 0.9402930545746027
+    },
+    {
+      "fold": 2,
+      "trial": "full_finer_bins",
+      "iterations": 721,
+      "inner_auc": 0.9407637670371877
+    },
+    {
+      "fold": 2,
+      "trial": "four_default",
+      "iterations": 598,
+      "inner_auc": 0.9393442985993806
+    },
+    {
+      "fold": 2,
+      "trial": "four_small",
+      "iterations": 719,
+      "inner_auc": 0.9394045137443805
+    },
+    {
+      "fold": 3,
+      "trial": "full_default",
+      "iterations": 638,
+      "inner_auc": 0.9416897491838142
+    },
+    {
+      "fold": 3,
+      "trial": "full_small",
+      "iterations": 1015,
+      "inner_auc": 0.9419293037841469
+    },
+    {
+      "fold": 3,
+      "trial": "full_regularized",
+      "iterations": 895,
+      "inner_auc": 0.94188831628038
+    },
+    {
+      "fold": 3,
+      "trial": "full_larger",
+      "iterations": 614,
+      "inner_auc": 0.9417388731995151
+    },
+    {
+      "fold": 3,
+      "trial": "full_sampling",
+      "iterations": 1200,
+      "inner_auc": 0.9420148142036335
+    },
+    {
+      "fold": 3,
+      "trial": "full_finer_bins",
+      "iterations": 1298,
+      "inner_auc": 0.9425329250000413
+    },
+    {
+      "fold": 3,
+      "trial": "four_default",
+      "iterations": 616,
+      "inner_auc": 0.9409661222290658
+    },
+    {
+      "fold": 3,
+      "trial": "four_small",
+      "iterations": 1440,
+      "inner_auc": 0.9411497459873319
+    },
+    {
+      "fold": 4,
+      "trial": "full_default",
+      "iterations": 880,
+      "inner_auc": 0.9415391067998394
+    },
+    {
+      "fold": 4,
+      "trial": "full_small",
+      "iterations": 1246,
+      "inner_auc": 0.9416611006018001
+    },
+    {
+      "fold": 4,
+      "trial": "full_regularized",
+      "iterations": 654,
+      "inner_auc": 0.9414997506931151
+    },
+    {
+      "fold": 4,
+      "trial": "full_larger",
+      "iterations": 487,
+      "inner_auc": 0.9414455740877626
+    },
+    {
+      "fold": 4,
+      "trial": "full_sampling",
+      "iterations": 928,
+      "inner_auc": 0.9416513337703646
+    },
+    {
+      "fold": 4,
+      "trial": "full_finer_bins",
+      "iterations": 1252,
+      "inner_auc": 0.9422864590518679
+    },
+    {
+      "fold": 4,
+      "trial": "four_default",
+      "iterations": 533,
+      "inner_auc": 0.9407882740904482
+    },
+    {
+      "fold": 4,
+      "trial": "four_small",
+      "iterations": 1077,
+      "inner_auc": 0.940899480629666
+    },
+    {
+      "fold": 5,
+      "trial": "full_default",
+      "iterations": 632,
+      "inner_auc": 0.9409114025430598
+    },
+    {
+      "fold": 5,
+      "trial": "full_small",
+      "iterations": 1633,
+      "inner_auc": 0.9412073168467688
+    },
+    {
+      "fold": 5,
+      "trial": "full_regularized",
+      "iterations": 1130,
+      "inner_auc": 0.9410284278035653
+    },
+    {
+      "fold": 5,
+      "trial": "full_larger",
+      "iterations": 837,
+      "inner_auc": 0.9408467333824224
+    },
+    {
+      "fold": 5,
+      "trial": "full_sampling",
+      "iterations": 1026,
+      "inner_auc": 0.9410917214831428
+    },
+    {
+      "fold": 5,
+      "trial": "full_finer_bins",
+      "iterations": 1265,
+      "inner_auc": 0.9415294331756987
+    },
+    {
+      "fold": 5,
+      "trial": "four_default",
+      "iterations": 524,
+      "inner_auc": 0.9399689421010089
+    },
+    {
+      "fold": 5,
+      "trial": "four_small",
+      "iterations": 924,
+      "inner_auc": 0.9400918744411624
+    }
+  ],
+  "versions": {
+    "lightgbm": "4.7.0",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5"
+  },
+  "data_sha256": {
+    "train.csv": "eae9eaa4e6378df405e755f853771d7e26d212bd93258349fc797b771021946a",
+    "test.csv": "539263f6caabc40afd5e2f0bc0ab16b10a2d1177c565fc71b866f0181d836b34",
+    "sample_submission.csv": "a9747a8b947e4e35505e3da4535a5a494978b012a7adb50973f13e598849dda5"
+  },
+  "final_trial": "full_finer_bins",
+  "final_iterations": 1252,
+  "final_settings_rule": "Most frequently selected setting across folds; ties use mean inner AUC. Median tree count for that setting across all five inner fits.",
+  "final_parameters": {
+    "boosting_type": "gbdt",
+    "class_weight": null,
+    "colsample_bytree": 1.0,
+    "importance_type": "split",
+    "learning_rate": 0.03,
+    "max_depth": -1,
+    "min_child_samples": 100,
+    "min_child_weight": 0.001,
+    "min_split_gain": 0.0,
+    "n_estimators": 1252,
+    "n_jobs": 4,
+    "num_leaves": 31,
+    "objective": null,
+    "random_state": 42,
+    "reg_alpha": 0.0,
+    "reg_lambda": 5.0,
+    "subsample": 1.0,
+    "subsample_for_bin": 200000,
+    "subsample_freq": 0,
+    "verbosity": -1,
+    "deterministic": true,
+    "force_col_wise": true,
+    "metric": "auc",
+    "max_bin": 511
+  },
+  "features": [
+    "Age",
+    "Annual_Income_USD",
+    "Daily_Commute_km",
+    "Number_of_Cars_Owned",
+    "Charging_Stations_Near_Home",
+    "Charging_Stations_Near_Work",
+    "Environmental_Concern_Level",
+    "Gender",
+    "City_Type",
+    "Current_Car_Type",
+    "Home_Charging_Possible",
+    "Subsidy_Available",
+    "Range_Anxiety_Level"
+  ],
+  "training_rows": 668665,
+  "submission": "data/submission_tuned.csv",
+  "submission_sha256": "1d22250eea666a25a0f7a694e18add95f05d3a8ffaa0e2c2f8bc9a33919e1a33",
+  "submission_rows": 286571
+}

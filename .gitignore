@@ -13,3 +13,5 @@ models/
 submissions/
 artifacts/*
 !artifacts/validation.json
+!artifacts/tuning.json
+!artifacts/public_submission.json
